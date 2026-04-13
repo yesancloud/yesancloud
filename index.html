@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Home | HolyC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: #fff;
+      color: #000;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      padding: 28px 48px;
+      position: relative;
+      top: 0;
+      background: rgba(255,255,255,0.9);
+      z-index: 20;
+    }
+
+    .nav-pill {
+      background: #2f2f2f;
+      padding: 6px;
+      border-radius: 40px;
+      display: flex;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    .nav-pill a {
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: .3s ease;
+    }
+
+    .nav-pill a:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    .nav-pill a.active {
+      background: #fff;
+      color: #000;
+    }
+
+    .btn-login {
+      background: #2f2f2f;
+      color: #fff;
+      border-radius: 30px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: .3s;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 90px 0 260px;
+      position: relative;
+    }
+
+    .badge-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f1f1f1;
+      padding: 10px 16px;
+      border-radius: 30px;
+      font-size: 14px;
+      margin-bottom: 28px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUp .6s ease forwards;
+    }
+
+    .badge-hero span {
+      width: 10px;
+      height: 10px;
+      background: #000;
+      border-radius: 50%;
+    }
+
+    .hero-title {
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.1;
+      transition: transform .4s ease;
+      transform: translateY(14px);
+      animation: fadeUp .7s ease forwards .15s;
+    }
+
+    .hero-title:hover {
+      transform: translateY(-4px);
+    }
+
+    .hero-right {
+      max-width: 420px;
+      margin-left: auto;
+      padding-top: 16px;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp .7s ease forwards .3s;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #333;
+      margin-bottom: 26px;
+    }
+
+    .btn-cta {
+      background: #2f2f2f;
+      color: #fff;
+      border-radius: 30px;
+      padding: 12px 26px;
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+
+      /* efek floating */
+      transition: 
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+
+    .btn-cta span {
+      transition: transform .3s ease;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.35);
+    }
+
+   .btn-cta:active {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+  } 
+
+    /* BACKGROUND IMAGE */
+    .hero-bg {
+      margin-top: 50px;
+      text-align: center;
+      max-width: 100%;
+      height: 625px;
+      background: url("assets/img/bg-home.jpg") no-repeat center center;
+      background-size: contain;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+
+    /* SCROLL INDICATOR */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: #666;
+      animation: bounce 1.6s infinite;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 6px); }
+    }
+
+    @media (max-width: 992px) {
+      .hero-title { font-size: 48px; }
+      .hero { padding-bottom: 200px; }
+      .hero-bg { height: 300px; }
+    }
+
+    @media (max-width: 768px) {
+      .navbar { padding: 20px; }
+      .hero { padding: 40px 20px 180px; }
+      .hero-title { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar d-flex justify-content-between align-items-center">
+  <img src="assets/img/logo.png" height="35">
+
+  <div class="nav-pill d-none d-lg-flex">
+    <a class="active">Home</a>
+    <a href="properties.html">Properties</a>
+    <a href="about-us.html">About Us</a>
+    <a href="testimonials.html">Testimonials</a>
+    <a href="contact-us.html">Contact Us</a>
+    <a href="faq.html">FAQ</a>
+  </div>
+
+  <a href="login.html" class="btn-login">Login</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero container-fluid">
+
+  <div class="row">
+    <div class="col-lg-6 ps-lg-5">
+      <div class="badge-hero">
+        <span></span> Jelajahi. Temukan. Beli
+      </div>
+
+      <h1 class="hero-title">
+        Cari rumah<br>terbaik Anda.
+      </h1>
+    </div>
+
+    <div class="col-lg-6 pe-lg-5">
+      <div class="hero-right">
+        <p class="hero-desc">
+          Temukan rumah impian Anda dengan mudah. Jelajahi pilihan properti
+          terbaik dan hubungi agen profesional untuk keputusan terbaik Anda.
+        </p>
+
+        <a href="properties.html" class="btn-cta">
+          Get Started <span>→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="scroll-indicator">Scroll ↓</div>
+
+</section>
+
+<script>
+// OPTIONAL – boleh dihapus
+window.addEventListener("scroll", () => {
+  const bg = document.querySelector(".hero-bg");
+  if (!bg) return;
+  bg.style.transform = `translateY(${window.scrollY * 0.02}px)`;
+});
+
+</script>
+
+</body>
+</html>
